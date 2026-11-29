@@ -1,6 +1,6 @@
-"""The referee h-index rule (promoflow/rules/referees.py): the referee's h-index must be HIGHER than the one the applicant entered.
+"""The referee h-index rule (tarqiya/rules/referees.py): the referee's h-index must be HIGHER than the one the applicant entered.
 Citations do not count. The rule is plain code: same inputs, same answer."""
-from promoflow.rules import referees as rules
+from tarqiya.rules import referees as rules
 
 
 def candidate(h_index, citations=0):
@@ -36,7 +36,7 @@ def test_nothing_to_compare_when_the_applicant_entered_no_h_index():
     assert check(referee_h=3, applicant_h=None) == (True, [])
 
 
-# ---- the ORCID step of the shortlist (promoflow/workflow/nodes/chancellor.py: orcid_lookup, save) ----
+# ---- the ORCID step of the shortlist (tarqiya/workflow/nodes/chancellor.py: orcid_lookup, save) ----
 
 def orcid_stub(titles, emails=()):
     """A fake ORCID API: each ORCID id gets a current job title (None = no job) and, for some, a public email."""
@@ -50,8 +50,8 @@ def orcid_stub(titles, emails=()):
 
 
 def ranked_rows(orcids, scores=None, basis=None, topics=None):
-    from promoflow.db.enums import DecisionBasis
-    from promoflow.workflow import scholarly
+    from tarqiya.db.enums import DecisionBasis
+    from tarqiya.workflow import scholarly
     return [(scholarly.AuthorProfile(source="openalex", external_id=f"A{i}", name=f"Person {i}", h_index=20, citations=500, works=40,
                                      topics=(topics or {}).get(i, []), institutions=[{"id": "I1", "name": "Some University", "country": "NL"}],
                                      orcid=orcid),
@@ -59,8 +59,8 @@ def ranked_rows(orcids, scores=None, basis=None, topics=None):
 
 
 def test_an_english_title_that_is_not_full_professor_is_dropped_and_unknowns_stay():
-    from promoflow.db.enums import Rank
-    from promoflow.workflow.nodes import chancellor
+    from tarqiya.db.enums import Rank
+    from tarqiya.workflow.nodes import chancellor
     titles = {"0000-0000-0000-0001": "Professor", "0000-0000-0000-0002": "Associate Professor", "0000-0000-0000-0003": "Senior Lecturer",
               "0000-0000-0000-0004": None}
     plan = chancellor.Plan(ranked=ranked_rows([*titles, None]))      # the fifth candidate has no ORCID at all
@@ -74,7 +74,7 @@ def test_an_english_title_that_is_not_full_professor_is_dropped_and_unknowns_sta
 
 
 def test_the_list_is_cut_to_ten_only_after_the_orcid_check():
-    from promoflow.workflow.nodes import chancellor
+    from tarqiya.workflow.nodes import chancellor
     orcids = [f"0000-0000-0000-{i:04d}" for i in range(1, 16)]
     titles = {o: ("Associate Professor" if i <= 5 else "Professor") for i, o in enumerate(orcids, 1)}   # the 5 best matches are Associates
     plan = chancellor.Plan(ranked=ranked_rows(orcids))
@@ -83,7 +83,7 @@ def test_the_list_is_cut_to_ten_only_after_the_orcid_check():
 
 
 def test_the_ranking_is_tried_again_after_one_model_failure():
-    from promoflow.workflow.nodes import chancellor
+    from tarqiya.workflow.nodes import chancellor
 
     class FlakyModel:
         """Fails on its first call, like the intermittent BadRequestError seen on the real model, then answers."""
@@ -107,8 +107,8 @@ def test_the_ranking_is_tried_again_after_one_model_failure():
 
 
 def test_a_candidate_outside_the_applicants_field_is_never_shortlisted_even_if_a_confirmed_professor():
-    from promoflow.db.enums import DecisionBasis
-    from promoflow.workflow.nodes import chancellor
+    from tarqiya.db.enums import DecisionBasis
+    from tarqiya.workflow.nodes import chancellor
     orcids = [f"0000-0000-0000-{i:04d}" for i in range(1, 5)]
     titles = {o: "Professor" for o in orcids}                                       # all four are confirmed Full Professors
     plan = chancellor.Plan(ranked=ranked_rows(orcids, scores={1: 0.0, 2: 0.7, 3: 0.39, 4: 0.5}, basis=DecisionBasis.LLM))
@@ -118,7 +118,7 @@ def test_a_candidate_outside_the_applicants_field_is_never_shortlisted_even_if_a
 
 
 def test_without_the_model_candidates_are_scored_by_shared_topic_words():
-    from promoflow.workflow.nodes import chancellor
+    from tarqiya.workflow.nodes import chancellor
 
     class DownModel:
         def with_structured_output(self, schema):
@@ -139,7 +139,7 @@ def test_without_the_model_candidates_are_scored_by_shared_topic_words():
 
 
 def test_candidates_confirmed_as_full_professor_come_first_before_the_cut():
-    from promoflow.workflow.nodes import chancellor
+    from tarqiya.workflow.nodes import chancellor
     orcids = [f"0000-0000-0000-{i:04d}" for i in range(1, 13)]
     titles = {o: ("Professor" if i in (9, 11, 12) else None) for i, o in enumerate(orcids, 1)}     # only 3 are confirmed, and they rank low
     plan = chancellor.Plan(ranked=ranked_rows(orcids))
@@ -151,9 +151,9 @@ def test_candidates_confirmed_as_full_professor_come_first_before_the_cut():
 
 def test_a_candidate_without_orcid_is_saved_for_a_person_to_verify(app_env):
     from sqlalchemy import select
-    from promoflow.db.models import PromotionCase, Referee
-    from promoflow.workflow.nodes import chancellor
-    from promoflow.workflow.schemas import FlagOut  # noqa: F401  (imported to make sure the schema module loads)
+    from tarqiya.db.models import PromotionCase, Referee
+    from tarqiya.workflow.nodes import chancellor
+    from tarqiya.workflow.schemas import FlagOut  # noqa: F401  (imported to make sure the schema module loads)
     from tests.test_extraction_entry_docs import make_case
     uid = make_case(app_env)
     with app_env.session_scope() as s:

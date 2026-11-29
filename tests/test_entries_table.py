@@ -3,8 +3,8 @@ from datetime import date, datetime
 
 import pandas as pd
 
-from promoflow.extraction.entry_docs import Col
-from promoflow.ui.views import entries_ui as U
+from tarqiya.extraction.entry_docs import Col
+from tarqiya.ui.views import entries_ui as U
 
 DATE = Col("Study from", "study_from", "date")
 

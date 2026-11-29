@@ -1,2 +1,2 @@
-# Used by Streamlit Community Cloud. Installs PromoFlow and its dependencies from pyproject.toml.
+# Used by Streamlit Community Cloud. Installs Tarqiya and its dependencies from pyproject.toml.
 -e .

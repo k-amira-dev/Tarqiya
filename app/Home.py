@@ -4,13 +4,13 @@ import streamlit as st
 st.set_page_config(page_title="Tarqiya", page_icon=":material/school:", layout="wide",
                    initial_sidebar_state="expanded")
 
-from promoflow.ui import assistant_box, shell, theme  # noqa: E402  (set_page_config must run first)
-from promoflow.ui.auth import require_login  # noqa: E402
+from tarqiya.ui import assistant_box, shell, theme  # noqa: E402  (set_page_config must run first)
+from tarqiya.ui.auth import require_login  # noqa: E402
 
 theme.inject()
 referee_token = st.query_params.get("referee")           # a referee opened the Accept / Decline link in an email: no login
 if referee_token:
-    from promoflow.ui import referee_reply
+    from tarqiya.ui import referee_reply
     referee_reply.render(referee_token)
     st.stop()
 user = require_login()

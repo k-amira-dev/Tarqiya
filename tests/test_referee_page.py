@@ -1,4 +1,4 @@
-"""The Chancellor's referee-selection page (promoflow/ui/views/referees.py): the list, the shortlist, verifying a referee's rank and
+"""The Chancellor's referee-selection page (tarqiya/ui/views/referees.py): the list, the shortlist, verifying a referee's rank and
 email, and making a selection (only verified Professors can be picked)."""
 from datetime import date
 from decimal import Decimal
@@ -6,12 +6,12 @@ from decimal import Decimal
 from sqlalchemy import select
 from streamlit.testing.v1 import AppTest
 
-from promoflow.auth.service import create_session
-from promoflow.db.enums import CaseStatus, Rank
-from promoflow.db.models import AuditLogEntry, PromotionCase, Referee, RefereeCandidate, ScopusEvidence, User
-from promoflow.ui.auth import _load
-from promoflow.workflow import referee_view
-from promoflow.workflow.scholarly import OrcidSuggestion
+from tarqiya.auth.service import create_session
+from tarqiya.db.enums import CaseStatus, Rank
+from tarqiya.db.models import AuditLogEntry, PromotionCase, Referee, RefereeCandidate, ScopusEvidence, User
+from tarqiya.ui.auth import _load
+from tarqiya.workflow import referee_view
+from tarqiya.workflow.scholarly import OrcidSuggestion
 from tests.test_extraction_entry_docs import make_case
 
 
@@ -93,8 +93,8 @@ def test_a_verified_associate_professor_is_blocked(app_env):
 
 
 SCRIPT = """
-from promoflow.ui import theme
-from promoflow.ui.views import referees
+from tarqiya.ui import theme
+from tarqiya.ui.views import referees
 theme.inject()
 referees.render()
 """
@@ -102,7 +102,7 @@ referees.render()
 
 def fake_selection(monkeypatch):
     """Replace the real selection (it would start the LangGraph run) with one that records the call."""
-    from promoflow.workflow import review_service
+    from tarqiya.workflow import review_service
     calls = []
     monkeypatch.setattr(review_service, "select_referees", lambda case_id, user_id, ids, **kw: calls.append((case_id, user_id, list(ids))))
     return calls
@@ -175,7 +175,7 @@ def test_a_referee_verified_as_associate_professor_stays_locked(app_env):
 
 
 def test_the_office_can_ask_what_orcid_says(app_env, monkeypatch):
-    from promoflow.workflow import outreach
+    from tarqiya.workflow import outreach
     monkeypatch.setattr(outreach, "suggest_contact", lambda referee_id, get=None: OrcidSuggestion(email=None, role_title="Professor",
                                                                                               looks_full_professor=True))
     case_id, ids = shortlist(app_env)
@@ -186,7 +186,7 @@ def test_the_office_can_ask_what_orcid_says(app_env, monkeypatch):
 
 
 def test_only_the_chancellor_gets_the_page(app_env):
-    from promoflow.ui import shell
+    from tarqiya.ui import shell
     with app_env.session_scope() as s:
         token = create_session(s, s.scalar(select(User).where(User.email == "hod.cs@promoflow.test")))
     assert "referees" not in shell.pages_for(_load(token))

@@ -1,10 +1,10 @@
 """The Chancellor's view of what each referee answered."""
-from promoflow.workflow import referee_view
-from promoflow.workflow.referee_view import GradeRow, ResponseRow, STATUS_LABEL
+from tarqiya.workflow import referee_view
+from tarqiya.workflow.referee_view import GradeRow, ResponseRow, STATUS_LABEL
 
 
 def test_every_assignment_status_has_a_plain_label():
-    from promoflow.db.enums import AssignmentStatus
+    from tarqiya.db.enums import AssignmentStatus
     assert {s.value for s in AssignmentStatus} <= set(STATUS_LABEL)
 
 

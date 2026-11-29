@@ -2,7 +2,7 @@
 simply too large is not retried (waiting cannot help)."""
 import pytest
 
-from promoflow.workflow import rubric
+from tarqiya.workflow import rubric
 
 
 class RateLimitError(Exception):

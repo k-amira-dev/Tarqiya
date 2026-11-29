@@ -1,9 +1,9 @@
 """The Research agent's committee: every model judges each paper, the majority decides which flags are raised."""
 from types import SimpleNamespace
 
-from promoflow.db.enums import Confidence, FlagSeverity
-from promoflow.workflow.nodes import research
-from promoflow.workflow.nodes.research import (
+from tarqiya.db.enums import Confidence, FlagSeverity
+from tarqiya.workflow.nodes import research
+from tarqiya.workflow.nodes.research import (
     ContributionNote, NarrativePart, ResearchJudgment, ResearchVotes, TopicCheck, _ask_committee, _committee_flags,
 )
 

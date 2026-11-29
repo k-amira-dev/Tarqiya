@@ -1,4 +1,4 @@
-"""Alembic environment: uses DATABASE_URL and the PromoFlow model metadata.
+"""Alembic environment: uses DATABASE_URL and the Tarqiya model metadata.
 
 WHAT IS ALEMBIC? (for beginners)
 Alembic is the tool that changes the database's STRUCTURE over time. Each change is a numbered file in
@@ -13,9 +13,9 @@ from sqlalchemy import create_engine, pool
 
 # Importing the models registers every table on Base.metadata, which is what Alembic compares against the real
 # database when it creates a new migration.
-import promoflow.db.models  # noqa: F401  (registers all tables)
-from promoflow.config import DATABASE_URL
-from promoflow.db.base import Base
+import tarqiya.db.models  # noqa: F401  (registers all tables)
+from tarqiya.config import DATABASE_URL
+from tarqiya.db.base import Base
 
 config = context.config
 if config.config_file_name is not None:

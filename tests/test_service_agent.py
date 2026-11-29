@@ -4,14 +4,14 @@ from datetime import date
 
 from sqlalchemy import select
 
-from promoflow.db.enums import Confidence, FlagSeverity, OrgLevel, Verdict, WorkshopRole
-from promoflow.db.models import (
+from tarqiya.db.enums import Confidence, FlagSeverity, OrgLevel, Verdict, WorkshopRole
+from tarqiya.db.models import (
     AdministrativePosition, CommitteeMembership, CommunityActivity, LookupValue, PolicyContribution, RubricScore,
     TrainingDelivered, WorkshopDelivered,
 )
-from promoflow.workflow.nodes.service import assess, build_context
-from promoflow.workflow.persist import save_output
-from promoflow.workflow.rubric import ItemJudgment, Judgment
+from tarqiya.workflow.nodes.service import assess, build_context
+from tarqiya.workflow.persist import save_output
+from tarqiya.workflow.rubric import ItemJudgment, Judgment
 from tests.test_eligibility_checker import make_case
 from tests.test_teaching_agent import FakeLLM, payload
 

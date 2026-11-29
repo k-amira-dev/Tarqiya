@@ -4,7 +4,7 @@ import shutil
 
 import pytest
 
-from promoflow import config, secure_files, storage
+from tarqiya import config, secure_files, storage
 
 
 @pytest.fixture

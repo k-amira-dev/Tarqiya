@@ -1,6 +1,6 @@
 """Degrees, rank decisions, awards, thesis supervision, teaching innovation reports and policy documents read by plain rules (no model).
 The texts are real OCR output (or text layers) from the pilot dossiers, OCR slips included."""
-from promoflow.extraction import entry_docs as E, rule_docs as RD, rule_letters as R
+from tarqiya.extraction import entry_docs as E, rule_docs as RD, rule_letters as R
 from tests.test_rule_letters import CTX, feed
 
 DEGREE = """NORTHFIELD

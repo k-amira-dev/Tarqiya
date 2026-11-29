@@ -1,5 +1,5 @@
-"""What the reviewer's report shows: summary tiles, points table, checks table (promoflow/ui/report_view.py)."""
-from promoflow.ui import report_view as rv
+"""What the reviewer's report shows: summary tiles, points table, checks table (tarqiya/ui/report_view.py)."""
+from tarqiya.ui import report_view as rv
 
 TEACHING = {
     "component": "teaching", "verdict": "pass", "narrative": "Suggested total 28 of 30 ...", "is_stub": False,

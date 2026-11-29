@@ -2,8 +2,8 @@
 from streamlit.testing.v1 import AppTest
 
 SCRIPT = '''
-from promoflow.ui import theme
-from promoflow.ui.views import reviews
+from tarqiya.ui import theme
+from tarqiya.ui.views import reviews
 theme.inject()
 out = {"component": "research", "verdict": "pass", "is_stub": False,
        "narrative": "8 paper(s) submitted. - Total counted publications: 9 of 6 required, met. - Class A papers: 3 of 2 required, met. The portfolio is coherent.",
@@ -32,10 +32,10 @@ def test_research_reasoning_sits_in_an_expander_under_the_table():
 def test_the_papers_table_lists_each_paper_with_its_decisions(app_env):
     from sqlalchemy import select
 
-    from promoflow.db.models import Publication
-    from promoflow.dossier import doc_entries
-    from promoflow.extraction import entry_docs as E
-    from promoflow.extraction import entry_docs_more as M
+    from tarqiya.db.models import Publication
+    from tarqiya.dossier import doc_entries
+    from tarqiya.extraction import entry_docs as E
+    from tarqiya.extraction import entry_docs_more as M
     from tests.test_extraction_entry_docs import make_case
     from tests.test_extraction_more_docs import paper
 
@@ -47,8 +47,8 @@ def test_the_papers_table_lists_each_paper_with_its_decisions(app_env):
         doc_entries.add_entries(s, uid, "paper", [E.EntryDraft("paper", "p.pdf", b"%PDF-1.4 x", values, [], "text")], ctx)
         pid = s.scalars(select(Publication)).one().id
     script = f'''
-from promoflow.ui import theme
-from promoflow.ui.views import reviews
+from tarqiya.ui import theme
+from tarqiya.ui.views import reviews
 theme.inject()
 out = {{"component": "research", "verdict": "pass", "is_stub": False, "model_name": "m", "narrative": "x", "flags": [], "rubric": [],
        "criteria": [{{"key": "k", "label": "Total", "required": 1.0, "actual": 1.0, "passed": True}}],

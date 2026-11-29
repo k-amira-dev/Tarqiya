@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from promoflow.extraction import local_read
+from tarqiya.extraction import local_read
 from tests.test_extraction_entry_docs import blank_pdf
 
 FIXTURES = Path(__file__).parent / "fixtures" / "extraction"

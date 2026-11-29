@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from promoflow.extraction.local_read import local_text
-from promoflow.extraction.student_evaluation import extract_student_evaluation, match_course
+from tarqiya.extraction.local_read import local_text
+from tarqiya.extraction.student_evaluation import extract_student_evaluation, match_course
 
 FIXTURES = Path(__file__).parent / "fixtures" / "extraction"
 

@@ -1,10 +1,10 @@
 """The audit log and each model's score are tamper-evident."""
 from sqlalchemy import delete, select, text, update
 
-from promoflow.db import seal
+from tarqiya.db import seal
 import pytest
 
-from promoflow.db.models import AuditLogEntry, RubricOpinion
+from tarqiya.db.models import AuditLogEntry, RubricOpinion
 
 
 @pytest.fixture(autouse=True)
@@ -59,13 +59,13 @@ def test_deleting_a_row_is_detected(auth_db):
 
 def test_hashes_cannot_be_recomputed_without_the_key(auth_db, monkeypatch):
     _add(auth_db)
-    from promoflow import config
+    from tarqiya import config
     monkeypatch.setattr(config, "AUDIT_HMAC_KEY", "a-different-key")
     assert seal.verify(auth_db)["problems"]            # the real chain does not check out under another key
 
 
 def test_rows_from_before_the_migration_are_sealed_by_backfill(auth_db, monkeypatch):
-    from promoflow import config
+    from tarqiya import config
     monkeypatch.setattr(config, "AUDIT_HMAC_KEY", "")
     _add(auth_db, 3)                                   # written while no key was set: left unsealed
     monkeypatch.setattr(config, "AUDIT_HMAC_KEY", "test-audit-key")

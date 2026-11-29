@@ -1,7 +1,7 @@
 """Tamper evidence: hash columns on the audit log and a seal on each model's score.
 
 Only ADDS nullable columns; no data is changed or removed. The columns are filled by the app as rows are saved. Rows written
-before this migration are sealed once with:  python -m promoflow.db.seal backfill   (needs AUDIT_HMAC_KEY in .env)
+before this migration are sealed once with:  python -m tarqiya.db.seal backfill   (needs AUDIT_HMAC_KEY in .env)
 
 Revision ID: 0009
 Revises: 0008

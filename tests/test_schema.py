@@ -3,9 +3,9 @@ from sqlalchemy import Enum
 from sqlalchemy.dialects import postgresql
 from sqlalchemy.schema import CreateTable
 
-import promoflow.db.models  # noqa: F401
-from promoflow.db.base import Base
-from promoflow.db.seed import SERVICE_ITEMS, TEACHING_ITEMS
+import tarqiya.db.models  # noqa: F401
+from tarqiya.db.base import Base
+from tarqiya.db.seed import SERVICE_ITEMS, TEACHING_ITEMS
 
 TABLES = Base.metadata.tables
 

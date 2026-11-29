@@ -2,10 +2,10 @@
 journals (top 20% in Scopus, listed in ISI, with an impact factor on the paper) and three Class B journals."""
 from decimal import Decimal
 
-from promoflow.db.enums import JournalClass
-from promoflow.db.models import Publication
-from promoflow.db.seed import DEMO_JOURNALS, seed_demo_journals
-from promoflow.dossier.section5 import papers as s5p
+from tarqiya.db.enums import JournalClass
+from tarqiya.db.models import Publication
+from tarqiya.db.seed import DEMO_JOURNALS, seed_demo_journals
+from tarqiya.dossier.section5 import papers as s5p
 
 
 def test_demo_journals_classify_as_class_a_and_class_b(app_env):

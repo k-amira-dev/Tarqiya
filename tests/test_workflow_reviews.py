@@ -2,13 +2,13 @@
 import pytest
 from sqlalchemy import select
 
-from promoflow.admin import create_user
-from promoflow.auth.service import roles_for
-from promoflow.db.enums import Component, Gate, GateOutcome, RoleName, Verdict
-from promoflow.db.models import User
-from promoflow.workflow import review_service
-from promoflow.workflow.nodes import stub_result
-from promoflow.workflow.nodes.report import build_report
+from tarqiya.admin import create_user
+from tarqiya.auth.service import roles_for
+from tarqiya.db.enums import Component, Gate, GateOutcome, RoleName, Verdict
+from tarqiya.db.models import User
+from tarqiya.workflow import review_service
+from tarqiya.workflow.nodes import stub_result
+from tarqiya.workflow.nodes.report import build_report
 from tests.test_review_service import STUB, submit, svc, uid  # noqa: F401  (svc is a fixture)
 
 

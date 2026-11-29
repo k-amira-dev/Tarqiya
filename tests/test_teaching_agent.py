@@ -5,17 +5,17 @@ from datetime import date
 import pytest
 from sqlalchemy import select
 
-from promoflow.db.enums import (
+from tarqiya.db.enums import (
     Confidence, CourseLevel, DeliveryMode, DevelopmentDepth, FlagSeverity, GraduateDegree, OrgLevel, PromotionTrack,
     Rank, Semester, SupervisionRole, SupervisionStatus, TeachingRole, Verdict, ActivityFormat,
 )
-from promoflow.db.models import (
+from tarqiya.db.models import (
     AdvisingSemester, CourseFile, CourseTaught, CurriculumContribution, LookupValue, PeerObservation, RubricScore,
     StudentSatisfaction, Supervision, TeachingDevelopment, TeachingInnovation,
 )
-from promoflow.workflow.nodes import teaching
-from promoflow.workflow.nodes.teaching import ItemJudgment, TeachingJudgment, assess, build_context
-from promoflow.workflow.persist import save_output
+from tarqiya.workflow.nodes import teaching
+from tarqiya.workflow.nodes.teaching import ItemJudgment, TeachingJudgment, assess, build_context
+from tarqiya.workflow.persist import save_output
 from tests.test_eligibility_checker import make_case
 
 OBSERVER = "Dr. Hidden Observer"

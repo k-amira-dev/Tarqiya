@@ -1,8 +1,8 @@
 """The model committee: several models score the same items, the suggestion is the median, a wide spread is flagged for a person, and a
 model that fails is left out. Fake models only: no key, no internet."""
-from promoflow.db.enums import Component, Confidence, FlagSeverity, PromotionTrack, RubricCode, Verdict
-from promoflow.workflow import llm as llm_module, rubric
-from promoflow.workflow.rubric import Context, ItemJudgment, Judgment, Profile, Spec
+from tarqiya.db.enums import Component, Confidence, FlagSeverity, PromotionTrack, RubricCode, Verdict
+from tarqiya.workflow import llm as llm_module, rubric
+from tarqiya.workflow.rubric import Context, ItemJudgment, Judgment, Profile, Spec
 
 
 class FakeModel:

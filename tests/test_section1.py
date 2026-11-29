@@ -8,12 +8,12 @@ from datetime import date
 import pytest
 from sqlalchemy import select
 
-from promoflow.db.enums import (
+from tarqiya.db.enums import (
     AuthorRole, CaseStatus, DocumentKind, Language, LookupSource, PromotionTrack, PublicationStatus, Rank,
 )
-from promoflow.db.models import AuditLogEntry, CaseDocument, Publication, PromotionCase, User
-from promoflow.dossier import section0 as s0
-from promoflow.dossier import section1 as s1
+from tarqiya.db.models import AuditLogEntry, CaseDocument, Publication, PromotionCase, User
+from tarqiya.dossier import section0 as s0
+from tarqiya.dossier import section1 as s1
 
 # A fixed 'today', so the tests give the same answer on any day of the year.
 TODAY = date(2026, 9, 25)

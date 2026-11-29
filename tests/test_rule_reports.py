@@ -2,8 +2,8 @@
 tables and plain rules: no model, and a student's name is never read. The tables below are what pdfplumber returned for the pilot dossier's PDFs."""
 import pytest
 
-from promoflow.extraction import local_read, rule_reports as RR, teaching_docs as T
-from promoflow.extraction.local_read import ReadFailed
+from tarqiya.extraction import local_read, rule_reports as RR, teaching_docs as T
+from tarqiya.extraction.local_read import ReadFailed
 
 REGISTRAR_TABLES = [
     [["Semester", "Course", "CRN", "Number of students"],

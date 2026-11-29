@@ -5,12 +5,12 @@ from datetime import date
 import pytest
 from sqlalchemy import select
 
-from promoflow.db.enums import CaseStatus, Gate, GateOutcome, Rank
-from promoflow.db.models import CaseReport, CaseStatusHistory, Flag, GateDecision, Referee, RefereeCandidate, ScopusEvidence, User
-from promoflow.dossier import section0 as s0
-from promoflow.dossier import section11 as s11
-from promoflow.workflow import review_service
-from promoflow.workflow.graph import memory_checkpointer
+from tarqiya.db.enums import CaseStatus, Gate, GateOutcome, Rank
+from tarqiya.db.models import CaseReport, CaseStatusHistory, Flag, GateDecision, Referee, RefereeCandidate, ScopusEvidence, User
+from tarqiya.dossier import section0 as s0
+from tarqiya.dossier import section11 as s11
+from tarqiya.workflow import review_service
+from tarqiya.workflow.graph import memory_checkpointer
 from tests.test_eligibility_checker import ON, S0_VALUES
 
 # Switch that makes the graph use placeholder agents, so these tests are about the review service, not the agents.

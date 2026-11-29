@@ -4,13 +4,13 @@ from datetime import date
 import pytest
 from sqlalchemy import select
 
-from promoflow.auth.service import roles_for
-from promoflow.db.enums import CaseStatus, Gate, GateOutcome
-from promoflow.db.models import User
-from promoflow.dossier import section0 as s0
-from promoflow.dossier import section11 as s11
-from promoflow.workflow import review_service
-from promoflow.workflow.graph import memory_checkpointer
+from tarqiya.auth.service import roles_for
+from tarqiya.db.enums import CaseStatus, Gate, GateOutcome
+from tarqiya.db.models import User
+from tarqiya.dossier import section0 as s0
+from tarqiya.dossier import section11 as s11
+from tarqiya.workflow import review_service
+from tarqiya.workflow.graph import memory_checkpointer
 from tests.test_eligibility_checker import ON, S0_VALUES
 
 STUB = {"stub_eligible": True}

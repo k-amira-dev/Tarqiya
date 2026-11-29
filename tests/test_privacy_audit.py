@@ -1,5 +1,5 @@
 """The privacy scanner finds personal data, and does not flag the harmless things that look like it."""
-from promoflow import privacy_audit as P
+from tarqiya import privacy_audit as P
 
 
 def _prompt(human):

@@ -4,7 +4,7 @@ The texts are what pdfplumber returned for the pilot dossier's PDFs."""
 import subprocess
 import sys
 
-from promoflow.extraction import entry_docs as E, local_read, rule_letters as R, rule_reports as RR
+from tarqiya.extraction import entry_docs as E, local_read, rule_letters as R, rule_reports as RR
 from tests.test_rule_letters import CTX, feed
 
 PAPER = """Journal of Network and Intelligent Systems Vol. 71, 2023, pp. 103312
@@ -204,7 +204,7 @@ def test_papers_are_read_without_a_model(monkeypatch):
 
 def test_the_rule_modules_can_be_imported_in_any_order():
     for first in ("rule_docs", "rule_text", "rule_letters"):
-        code = f"import promoflow.extraction.{first}; from promoflow.extraction import rule_letters as R; assert len(R.RULES) >= 24 and 'funded' in R.NEEDS_APPLICANT"
+        code = f"import tarqiya.extraction.{first}; from tarqiya.extraction import rule_letters as R; assert len(R.RULES) >= 24 and 'funded' in R.NEEDS_APPLICANT"
         done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
         assert done.returncode == 0, done.stderr[-400:]
 

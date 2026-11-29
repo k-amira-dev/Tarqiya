@@ -1,4 +1,4 @@
-"""The command that creates accounts and resets passwords (promoflow/admin.py): new colleges and departments are
+"""The command that creates accounts and resets passwords (tarqiya/admin.py): new colleges and departments are
 created, an existing one is reused, bad input is rejected. Each test is a small function whose name says what it
 checks. They use `app_env` (see conftest.py), a fresh temporary database seeded with reference data and test
 accounts, so no test depends on another and none touches the real database.
@@ -6,10 +6,10 @@ accounts, so no test depends on another and none touches the real database.
 import pytest
 from sqlalchemy import select
 
-from promoflow.admin import AdminError, create_user, set_password
-from promoflow.auth.service import authenticate
-from promoflow.db.enums import RoleName
-from promoflow.db.models import College, Department, UserRole
+from tarqiya.admin import AdminError, create_user, set_password
+from tarqiya.auth.service import authenticate
+from tarqiya.db.enums import RoleName
+from tarqiya.db.models import College, Department, UserRole
 
 ARGS = dict(email="Prof.Example@Sharjah.ac.ae", full_name="Dr. Example", password="a-long-password",
             college="College of Arts, Humanities and Social Sciences", department="Sociology",

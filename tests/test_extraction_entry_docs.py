@@ -9,10 +9,10 @@ import pytest
 from pypdf import PdfWriter
 from sqlalchemy import select
 
-from promoflow.db.models import CommitteeMembership, Supervision, User, WorkshopDelivered
-from promoflow.dossier import doc_entries
-from promoflow.dossier import section0 as s0
-from promoflow.extraction import entry_docs as E
+from tarqiya.db.models import CommitteeMembership, Supervision, User, WorkshopDelivered
+from tarqiya.dossier import doc_entries
+from tarqiya.dossier import section0 as s0
+from tarqiya.extraction import entry_docs as E
 from tests.test_eligibility_checker import ON, S0_VALUES
 
 FIXTURES = Path(__file__).parent / "fixtures" / "extraction"

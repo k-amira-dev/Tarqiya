@@ -7,14 +7,14 @@ import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
-from promoflow.db.base import Base
-from promoflow.db.models import AUTH_TABLES, SQLITE_TABLES
+from tarqiya.db.base import Base
+from tarqiya.db.models import AUTH_TABLES, SQLITE_TABLES
 
 # The development switch that ignores the submission window must never leak into a test: this runs before EVERY test
 # and turns it off, even if a developer has it switched on in their own .env file.
 @pytest.fixture(autouse=True)
 def submission_window_rule_on(monkeypatch):
-    import promoflow.rules.eligibility as rules
+    import tarqiya.rules.eligibility as rules
     monkeypatch.setattr(rules, "DEV_IGNORE_SUBMISSION_WINDOW", False)
 
 
@@ -23,7 +23,7 @@ def submission_window_rule_on(monkeypatch):
 def document_key(monkeypatch):
     import base64
 
-    from promoflow import config
+    from tarqiya import config
     monkeypatch.setattr(config, "DOCUMENT_ENCRYPTION_KEY", base64.urlsafe_b64encode(b"k" * 32).decode())
     monkeypatch.setattr(config, "AUDIT_HMAC_KEY", "test-audit-key")
 
@@ -55,40 +55,40 @@ def app_env(tmp_path, monkeypatch):
     monkeypatch.setenv("EVIDENCE_DIR", str(tmp_path / "evidence"))
     # These imports are done INSIDE the fixture, after the environment variables are set, so the modules read the
     # test settings.
-    import promoflow.config
-    import promoflow.db.seed
-    import promoflow.db.session
-    import promoflow.ui.auth
-    import promoflow.ui.cache
-    import promoflow.ui.shell
-    import promoflow.ui.views.dashboard
-    import promoflow.ui.views.reviews
-    import promoflow.ui.views.section0
-    import promoflow.ui.views.section1
-    import promoflow.ui.views.section2
-    import promoflow.ui.views.section3
-    import promoflow.ui.views.section4
-    import promoflow.ui.views.section5
-    import promoflow.ui.views.section6
-    import promoflow.ui.views.section7
-    import promoflow.ui.views.section8
-    import promoflow.ui.views.section9
-    import promoflow.ui.views.section10
-    import promoflow.ui.views.section11
+    import tarqiya.config
+    import tarqiya.db.seed
+    import tarqiya.db.session
+    import tarqiya.ui.auth
+    import tarqiya.ui.cache
+    import tarqiya.ui.shell
+    import tarqiya.ui.views.dashboard
+    import tarqiya.ui.views.reviews
+    import tarqiya.ui.views.section0
+    import tarqiya.ui.views.section1
+    import tarqiya.ui.views.section2
+    import tarqiya.ui.views.section3
+    import tarqiya.ui.views.section4
+    import tarqiya.ui.views.section5
+    import tarqiya.ui.views.section6
+    import tarqiya.ui.views.section7
+    import tarqiya.ui.views.section8
+    import tarqiya.ui.views.section9
+    import tarqiya.ui.views.section10
+    import tarqiya.ui.views.section11
     # Reload every module that created its database connection at import time, so they all use the test database
     # instead of the real one.
-    for mod in (promoflow.config, promoflow.db.session, promoflow.db.seed, promoflow.ui.cache, promoflow.ui.auth,
-                promoflow.ui.views.dashboard, promoflow.ui.views.reviews, promoflow.ui.views.section0,
-                promoflow.ui.views.section1,
-                promoflow.ui.views.section2, promoflow.ui.views.section3, promoflow.ui.views.section4,
-                promoflow.ui.views.section5, promoflow.ui.views.section6, promoflow.ui.views.section7,
-                promoflow.ui.views.section8, promoflow.ui.views.section9, promoflow.ui.views.section10,
-                promoflow.ui.views.section11, promoflow.ui.shell):
+    for mod in (tarqiya.config, tarqiya.db.session, tarqiya.db.seed, tarqiya.ui.cache, tarqiya.ui.auth,
+                tarqiya.ui.views.dashboard, tarqiya.ui.views.reviews, tarqiya.ui.views.section0,
+                tarqiya.ui.views.section1,
+                tarqiya.ui.views.section2, tarqiya.ui.views.section3, tarqiya.ui.views.section4,
+                tarqiya.ui.views.section5, tarqiya.ui.views.section6, tarqiya.ui.views.section7,
+                tarqiya.ui.views.section8, tarqiya.ui.views.section9, tarqiya.ui.views.section10,
+                tarqiya.ui.views.section11, tarqiya.ui.shell):
         importlib.reload(mod)
-    Base.metadata.create_all(promoflow.db.session.engine, tables=SQLITE_TABLES)
+    Base.metadata.create_all(tarqiya.db.session.engine, tables=SQLITE_TABLES)
     # Load the starting data: test colleges, departments and accounts, then the policy thresholds, rubrics and
     # dropdown lists.
-    with promoflow.db.session.session_scope() as s:
-        promoflow.db.seed.seed_org_and_users(s, TEST_PASSWORD)
-        promoflow.db.seed.seed_reference(s)
-    return promoflow.db.session
+    with tarqiya.db.session.session_scope() as s:
+        tarqiya.db.seed.seed_org_and_users(s, TEST_PASSWORD)
+        tarqiya.db.seed.seed_reference(s)
+    return tarqiya.db.session

@@ -8,11 +8,11 @@ from datetime import date
 import pytest
 from sqlalchemy import select
 
-from promoflow.db.enums import CaseStatus, OrgLevel, PromotionTrack, Rank, WorkshopRole
-from promoflow.db.models import LookupValue, PromotionCase, User
-from promoflow.dossier import section0 as s0
-from promoflow.dossier import section7 as s7
-from promoflow.dossier.section7 import (
+from tarqiya.db.enums import CaseStatus, OrgLevel, PromotionTrack, Rank, WorkshopRole
+from tarqiya.db.models import LookupValue, PromotionCase, User
+from tarqiya.dossier import section0 as s0
+from tarqiya.dossier import section7 as s7
+from tarqiya.dossier.section7 import (
     admin_positions, committees, community, policy_contributions, trainings, workshops,
 )
 

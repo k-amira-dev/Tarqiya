@@ -3,9 +3,9 @@ import pytest
 from sqlalchemy import select
 from streamlit.testing.v1 import AppTest
 
-from promoflow.auth.service import create_session
-from promoflow.db.models import User
-from promoflow.ui.auth import _load
+from tarqiya.auth.service import create_session
+from tarqiya.db.models import User
+from tarqiya.ui.auth import _load
 from tests.test_extraction_entry_docs import make_case
 
 # section module -> how many Automatic/Manual pairs its page shows (one per tab or subsection)
@@ -18,8 +18,8 @@ def run(app_env, module: str) -> AppTest:
         token = create_session(s, s.scalar(select(User).where(User.email == "applicant@promoflow.test")))
     script = f"""
 import streamlit as st
-from promoflow.ui import theme
-from promoflow.ui.views import {module}
+from tarqiya.ui import theme
+from tarqiya.ui.views import {module}
 theme.inject()
 {module}.render()
 """
@@ -76,7 +76,7 @@ def test_patents_and_creative_works_have_automatic_upload_too(app_env):
 
 
 def test_a_bar_for_a_type_with_no_reader_disables_only_automatic_upload():
-    at = AppTest.from_string("from promoflow.ui.views import entries_ui\nentries_ui.add_bar([], \"\", \"demo_editing\")\n", default_timeout=30).run()
+    at = AppTest.from_string("from tarqiya.ui.views import entries_ui\nentries_ui.add_bar([], \"\", \"demo_editing\")\n", default_timeout=30).run()
     assert not at.exception
     assert next(b for b in at.button if b.key == "ab_demo_editing_auto").disabled is True
     assert next(b for b in at.button if b.key == "ab_demo_editing_manual").disabled is False

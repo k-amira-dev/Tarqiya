@@ -5,12 +5,12 @@ from types import SimpleNamespace
 
 from sqlalchemy import select
 
-from promoflow.db.models import (
+from tarqiya.db.models import (
     Award, CourseTaught, CurriculumContribution, Degree, PeerObservation, Publication, RankHistory,
 )
-from promoflow.extraction import entry_docs as E
-from promoflow.extraction import entry_docs_more as M
-from promoflow.dossier import doc_entries
+from tarqiya.extraction import entry_docs as E
+from tarqiya.extraction import entry_docs_more as M
+from tarqiya.dossier import doc_entries
 from tests.test_extraction_entry_docs import FIXTURES, draft, make_case
 
 COURSES = [SimpleNamespace(id=1, course_code="MCOM 325", academic_year="2018/2019", semester="fall", role="instructor"),
@@ -313,9 +313,9 @@ def test_the_study_start_is_filled_from_the_cv_with_a_check_note():
 def test_choosing_a_certificate_in_the_degree_form_fills_its_boxes(app_env):
     """The form's own boxes (not only the panel) are filled when a file is chosen in its file box."""
     from streamlit.testing.v1 import AppTest
-    from promoflow.auth.service import create_session
-    from promoflow.db.models import User
-    from promoflow.ui.auth import _load
+    from tarqiya.auth.service import create_session
+    from tarqiya.db.models import User
+    from tarqiya.ui.auth import _load
 
     make_case(app_env)
     with app_env.session_scope() as s:
@@ -324,10 +324,10 @@ def test_choosing_a_certificate_in_the_degree_form_fills_its_boxes(app_env):
 from datetime import date
 from types import SimpleNamespace
 import streamlit as st
-from promoflow.extraction import entry_docs as E
-from promoflow.extraction import entry_docs_more as M
-from promoflow.ui import theme
-from promoflow.ui.views import entries_ui, section3
+from tarqiya.extraction import entry_docs as E
+from tarqiya.extraction import entry_docs_more as M
+from tarqiya.ui import theme
+from tarqiya.ui.views import entries_ui, section3
 
 def fake_read(kind, name, data, ctx):
     values, issues = M.build_degree(M.DegreeCert(degree_name="Bachelor of Arts", field_of_study="Mass Communication", university="Al-Noor University",
@@ -351,9 +351,9 @@ section3.render()
 
 
 def test_uploading_the_classification_form_makes_the_papers_journals_count(app_env):
-    from promoflow.db.enums import JournalClass
-    from promoflow.dossier.section5 import classification as cf
-    from promoflow.dossier.section5 import papers as s5p
+    from tarqiya.db.enums import JournalClass
+    from tarqiya.dossier.section5 import classification as cf
+    from tarqiya.dossier.section5 import papers as s5p
 
     uid = make_case(app_env)
     ctx = ctx_for(app_env, uid)
@@ -377,12 +377,12 @@ def test_uploading_the_classification_form_makes_the_papers_journals_count(app_e
 
 
 def test_arabic_journal_names_match_across_look_alike_letters():
-    from promoflow.dossier.section5 import classification as cf
+    from tarqiya.dossier.section5 import classification as cf
     assert cf._norm("مجلة حولیات الآداب والعلوم الاجتماعیة") == cf._norm("مجلة حوليات الآداب والعلوم الاجتماعية")
 
 
 def test_saving_a_patent_and_a_creative_work_from_their_documents(app_env):
-    from promoflow.db.models import CreativeWork, Patent
+    from tarqiya.db.models import CreativeWork, Patent
 
     uid = make_case(app_env)
     ctx = ctx_for(app_env, uid)

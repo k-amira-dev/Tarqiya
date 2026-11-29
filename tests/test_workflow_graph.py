@@ -2,8 +2,8 @@
 import pytest
 from langgraph.types import Command
 
-from promoflow.workflow.graph import build_graph, memory_checkpointer
-from promoflow.workflow.schemas import AgentOutput
+from tarqiya.workflow.graph import build_graph, memory_checkpointer
+from tarqiya.workflow.schemas import AgentOutput
 
 
 # The stub switch keeps these tests about the graph's flow; the real checker has its own tests.

@@ -4,10 +4,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from promoflow import config
-from promoflow.db.enums import MessageKind
-from promoflow.workflow import outreach, referee_links
-from promoflow.workflow.referee_links import LinkError, link_state, make_token, verify_token
+from tarqiya import config
+from tarqiya.db.enums import MessageKind
+from tarqiya.workflow import outreach, referee_links
+from tarqiya.workflow.referee_links import LinkError, link_state, make_token, verify_token
 
 NOW = datetime(2026, 11, 18, 12, 0, tzinfo=timezone.utc)
 LATER = NOW + timedelta(days=90)

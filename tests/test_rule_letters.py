@@ -4,8 +4,8 @@ from datetime import date
 
 import pytest
 
-from promoflow.extraction import entry_docs as E, local_read, rule_letters as R
-from promoflow.extraction.local_read import ReadFailed
+from tarqiya.extraction import entry_docs as E, local_read, rule_letters as R
+from tarqiya.extraction.local_read import ReadFailed
 
 COMMITTEE = """University of Sharjah
 Department of Computer Science

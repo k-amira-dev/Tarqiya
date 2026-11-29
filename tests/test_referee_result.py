@@ -1,9 +1,9 @@
 """The referee result the applicant sees."""
 from datetime import datetime, timezone
 
-from promoflow import config
-from promoflow.workflow import referee_result
-from promoflow.workflow.referee_result import ApplicantResult, message
+from tarqiya import config
+from tarqiya.workflow import referee_result
+from tarqiya.workflow.referee_result import ApplicantResult, message
 
 
 def result(passed):

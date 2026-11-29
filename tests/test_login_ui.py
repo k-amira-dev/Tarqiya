@@ -4,8 +4,8 @@ from datetime import date
 from sqlalchemy import select
 from streamlit.testing.v1 import AppTest
 
-from promoflow.db.enums import CaseStatus, PromotionTrack, Rank
-from promoflow.db.models import PromotionCase
+from tarqiya.db.enums import CaseStatus, PromotionTrack, Rank
+from tarqiya.db.models import PromotionCase
 from tests.conftest import TEST_PASSWORD
 
 
@@ -67,12 +67,12 @@ def test_dashboard_opens_section0(app_env):
 
 def section0_page(app_env):
     """Section 0 on its own (AppTest does not keep the current page of st.navigation between reruns)."""
-    from promoflow.ui.auth import _load  # noqa: PLC0415  (reloaded by the fixture)
-    from promoflow.auth.service import create_session  # noqa: PLC0415
-    from promoflow.db.models import User  # noqa: PLC0415
+    from tarqiya.ui.auth import _load  # noqa: PLC0415  (reloaded by the fixture)
+    from tarqiya.auth.service import create_session  # noqa: PLC0415
+    from tarqiya.db.models import User  # noqa: PLC0415
     with app_env.session_scope() as s:
         token = create_session(s, s.scalar(select(User).where(User.email == "applicant@promoflow.test")))
-    script = "from promoflow.ui import theme\nfrom promoflow.ui.views import section0\ntheme.inject()\nsection0.render()\n"
+    script = "from tarqiya.ui import theme\nfrom tarqiya.ui.views import section0\ntheme.inject()\nsection0.render()\n"
     at = AppTest.from_string(script, default_timeout=30)
     at.session_state["current_user"] = _load(token)
     return at.run()

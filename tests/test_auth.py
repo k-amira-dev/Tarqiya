@@ -1,4 +1,4 @@
-"""Login and sessions (promoflow/auth): password hashing, the same error for a wrong email and a wrong password,
+"""Login and sessions (tarqiya/auth): password hashing, the same error for a wrong email and a wrong password,
 lock-out after repeated failures, hashed and revocable session tokens, scoped roles, and the unique employee id.
 These run on a tiny in-memory SQLite database.
 """
@@ -6,13 +6,13 @@ from datetime import timedelta
 
 import pytest
 
-from promoflow.auth.passwords import hash_password, verify_password
-from promoflow.auth.service import (
+from tarqiya.auth.passwords import hash_password, verify_password
+from tarqiya.auth.service import (
     LoginError, _now, authenticate, complete_profile, create_session, revoke_session, roles_for, user_for_token,
 )
-from promoflow.config import MAX_FAILED_LOGINS
-from promoflow.db.enums import RoleName
-from promoflow.db.models import AuthSession, College, Department, User, UserRole
+from tarqiya.config import MAX_FAILED_LOGINS
+from tarqiya.db.enums import RoleName
+from tarqiya.db.models import AuthSession, College, Department, User, UserRole
 
 
 def make_user(s, email="a@x.test", password="secret-pass"):

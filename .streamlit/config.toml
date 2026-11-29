@@ -1,4 +1,4 @@
-# PromoFlow theme: University of Sharjah palette. Detailed styling is in promoflow/ui/theme.py.
+# Tarqiya theme: University of Sharjah palette. Detailed styling is in tarqiya/ui/theme.py.
 [theme]
 base = "light"
 primaryColor = "#009B72"

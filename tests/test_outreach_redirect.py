@@ -1,8 +1,8 @@
 """The safety switch OUTREACH_REDIRECT_TO: in test mode every referee email goes to the tester, never to the referee."""
 from types import SimpleNamespace
 
-from promoflow import config
-from promoflow.workflow import outreach
+from tarqiya import config
+from tarqiya.workflow import outreach
 
 
 class FakeSMTP:

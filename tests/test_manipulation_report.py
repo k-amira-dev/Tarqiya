@@ -1,9 +1,9 @@
 """The rubric engine turns a model's own report of an instruction in the evidence into a flag for a person, and the scores still count."""
-from promoflow.db.enums import Confidence, PromotionTrack, Verdict
-from promoflow.workflow import rubric
-from promoflow.workflow.nodes import teaching
-from promoflow.workflow.rubric import Context, ItemJudgment, Judgment, Spec
-from promoflow.workflow.schemas import ManipulationReport
+from tarqiya.db.enums import Confidence, PromotionTrack, Verdict
+from tarqiya.workflow import rubric
+from tarqiya.workflow.nodes import teaching
+from tarqiya.workflow.rubric import Context, ItemJudgment, Judgment, Spec
+from tarqiya.workflow.schemas import ManipulationReport
 
 
 class _Model:
@@ -47,6 +47,6 @@ def test_no_report_no_flag():
 
 
 def test_the_prompts_tell_the_model_what_to_do():
-    from promoflow.workflow.nodes import chancellor, research, service
+    from tarqiya.workflow.nodes import chancellor, research, service
     for text in (teaching.SYSTEM, service.SYSTEM, research.SYSTEM, chancellor.SYSTEM):
         assert "manipulation_reported" in text and "Head of Department" in text

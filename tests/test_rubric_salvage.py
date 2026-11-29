@@ -1,7 +1,7 @@
 """A model that answers in its own tool-call format (qwen on Groq) is rejected by the provider although its answer is complete.
 The scoring code reads the items from the rejected text; anything it cannot read is still an error."""
-from promoflow.workflow import rubric
-from promoflow.workflow.retry import _retry_wait
+from tarqiya.workflow import rubric
+from tarqiya.workflow.retry import _retry_wait
 
 GENERATION = ('<tool_call>\n<function=Judgment>\n<parameter=items>\n'
               '[{"cited": ["td-123", "td-124"], "confidence": "high", "item_no": 10, "points": 2.0, "rationale": "Nine relevant activities."}, '

@@ -1,14 +1,14 @@
-"""The real Eligibility Checker (promoflow/workflow/nodes/eligibility.py) on small hand-built cases."""
+"""The real Eligibility Checker (tarqiya/workflow/nodes/eligibility.py) on small hand-built cases."""
 from datetime import date, datetime, timezone
 
 from sqlalchemy import func, select
 
-from promoflow.db.enums import DegreeLevel, FlagSeverity, PromotionTrack, Rank, Verdict
-from promoflow.db.models import CaseDocument, CriterionResult, Degree, Flag, PromotionCase, RankHistory, ScopusEvidence, User
-from promoflow.dossier import section0 as s0
-from promoflow.rules.eligibility import years_between
-from promoflow.workflow.nodes import eligibility as elig
-from promoflow.workflow.persist import save_output
+from tarqiya.db.enums import DegreeLevel, FlagSeverity, PromotionTrack, Rank, Verdict
+from tarqiya.db.models import CaseDocument, CriterionResult, Degree, Flag, PromotionCase, RankHistory, ScopusEvidence, User
+from tarqiya.dossier import section0 as s0
+from tarqiya.rules.eligibility import years_between
+from tarqiya.workflow.nodes import eligibility as elig
+from tarqiya.workflow.persist import save_output
 
 # A fixed date inside the 1-7 October submission window.
 ON = date(2026, 10, 3)  # inside the 1-7 October window

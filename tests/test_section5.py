@@ -10,16 +10,16 @@ from decimal import Decimal
 import pytest
 from sqlalchemy import select
 
-from promoflow.db.enums import (
+from tarqiya.db.enums import (
     AuthorRole, BookItemType, CaseStatus, InvestigatorRole, JournalClass, Language, MainAuthorBasis, PatentStatus,
     ProjectStatus, PromotionTrack, PublicationStatus, Rank,
 )
-from promoflow.db.models import Journal, JournalRanking, LookupValue, Publication, PromotionCase, User
-from promoflow.dossier import section0 as s0
-from promoflow.dossier import section5 as s5
-from promoflow.dossier.section5 import awards, books, conference, creative, funded, papers, patents, scopus
-from promoflow.dossier.section5 import classification
-from promoflow.rules.research import classify_journal, isbn_is_valid
+from tarqiya.db.models import Journal, JournalRanking, LookupValue, Publication, PromotionCase, User
+from tarqiya.dossier import section0 as s0
+from tarqiya.dossier import section5 as s5
+from tarqiya.dossier.section5 import awards, books, conference, creative, funded, papers, patents, scopus
+from tarqiya.dossier.section5 import classification
+from tarqiya.rules.research import classify_journal, isbn_is_valid
 
 # A fixed 'today', so the tests give the same answer on any day of the year.
 TODAY = date(2026, 9, 25)

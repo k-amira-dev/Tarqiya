@@ -1,5 +1,5 @@
 [project]
-name = "promoflow"
+name = "tarqiya"
 version = "0.1.0"
 description = "Multi-agent decision-support system for faculty promotion review"
 requires-python = ">=3.12"
@@ -35,7 +35,7 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["promoflow*"]
+include = ["tarqiya*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

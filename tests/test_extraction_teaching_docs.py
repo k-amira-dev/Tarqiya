@@ -5,12 +5,12 @@ from types import SimpleNamespace
 import pytest
 from sqlalchemy import select
 
-from promoflow.db.models import User
-from promoflow.dossier import section0 as s0
-from promoflow.dossier.section6 import advising as s6e
-from promoflow.dossier.section6 import courses as s6a
-from promoflow.dossier.section6 import imports, satisfaction as s6c
-from promoflow.extraction import teaching_docs as T
+from tarqiya.db.models import User
+from tarqiya.dossier import section0 as s0
+from tarqiya.dossier.section6 import advising as s6e
+from tarqiya.dossier.section6 import courses as s6a
+from tarqiya.dossier.section6 import imports, satisfaction as s6c
+from tarqiya.extraction import teaching_docs as T
 from tests.test_eligibility_checker import ON, S0_VALUES
 
 

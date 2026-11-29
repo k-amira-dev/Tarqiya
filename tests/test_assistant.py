@@ -5,10 +5,10 @@ from datetime import date
 
 from sqlalchemy import select
 
-from promoflow.assistant import chat, tools
-from promoflow.db.enums import PromotionTrack, Rank
-from promoflow.db.models import User
-from promoflow.dossier import section0 as s0
+from tarqiya.assistant import chat, tools
+from tarqiya.db.enums import PromotionTrack, Rank
+from tarqiya.db.models import User
+from tarqiya.dossier import section0 as s0
 
 TODAY = date(2026, 9, 25)
 S0_VALUES = {
@@ -37,7 +37,7 @@ class FakeModel:
 
 
 def test_section_paths_match_the_navigation():
-    from promoflow.ui import shell
+    from tarqiya.ui import shell
     assert tools.SECTION_PATHS == {code: url for code, _t, _i, url, _r in shell.SECTIONS}
 
 
